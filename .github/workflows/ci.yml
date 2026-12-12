@@ -1,0 +1,49 @@
+name: NusaBench CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install nusabench and pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+      - name: Bytecode-compile package and tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m compileall -q src tests
+      - name: Run offline pytest suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: src
+        run: pytest -v
+      - name: Smoke-test CLI commands
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          nusabench audit --format json --allow-pending > /dev/null
+          nusabench summary --format markdown --allow-pending > /dev/null
+          nusabench verify-parity --format json --allow-pending > /dev/null
+          nusabench export-table --kind cascade --format latex --allow-pending > /dev/null
