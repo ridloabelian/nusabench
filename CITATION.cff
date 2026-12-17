@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "NusaBench 1.0: Open Reproducible Zero-Leakage Benchmark Auditor for Indonesian AI"
+authors:
+  - family-names: "Abelian"
+    given-names: "Ridlo"
+repository-code: "https://github.com/ridloabelian/nusabench"
+url: "https://github.com/ridloabelian/nusabench"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "Apache-2.0"
